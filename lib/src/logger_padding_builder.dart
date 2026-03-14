@@ -16,22 +16,27 @@ class LoggerPaddingBuilder extends Builder {
     final loggerPattern = RegExp(r'''Logger\((['"])(.*?)\1\)''');
     final names = <String>{};
 
-    // Scan all Dart files in lib/
-    final dartFiles = Glob('lib/**.dart');
+    // Scan all Dart files in lib/ and bin/
+    final globs = [
+      Glob('lib/**.dart'),
+      Glob('bin/**.dart'),
+    ];
 
-    await for (final id in buildStep.findAssets(dartFiles)) {
-      final content = await buildStep.readAsString(id);
+    for (final glob in globs) {
+      await for (final id in buildStep.findAssets(glob)) {
+        final content = await buildStep.readAsString(id);
 
-      for (final match in loggerPattern.allMatches(content)) {
-        final loggerName = match.group(2);
-        if (loggerName != null && loggerName.isNotEmpty) {
-          names.add(loggerName);
+        for (final match in loggerPattern.allMatches(content)) {
+          final loggerName = match.group(2);
+          if (loggerName != null && loggerName.isNotEmpty) {
+            names.add(loggerName);
+          }
         }
       }
     }
 
     if (names.isEmpty) {
-      log.warning('⚠️ No loggers found in lib/ directory');
+      log.warning('⚠️ No loggers found in lib/ or bin/ directories');
       return;
     }
 
