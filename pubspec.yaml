@@ -1,7 +1,8 @@
 name: logging_padding_gen
-description: Finds longest Class-Name (Log-tag) for pretty logging format.
+description: A build_runner code generator that automatically calculates optimal padding widths for beautifully aligned log output.
 version: 1.0.0
-# repository: https://github.com/my_org/my_repo
+repository: https://github.com/laurence-trippen/logging_padding_gen
+homepage: https://github.com/laurence-trippen/logging_padding_gen
 
 environment:
   sdk: ^3.8.1
