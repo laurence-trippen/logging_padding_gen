@@ -1,5 +1,5 @@
 name: logging_padding_gen
-description: A starting point for Dart libraries or applications.
+description: Finds longest Class-Name (Log-tag) for pretty logging format.
 version: 1.0.0
 # repository: https://github.com/my_org/my_repo
 
@@ -8,6 +8,7 @@ environment:
 
 # Add regular dependencies here.
 dependencies:
+  source_gen: ^4.2.0
   # path: ^1.8.0
 
 dev_dependencies:
