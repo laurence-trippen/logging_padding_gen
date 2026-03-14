@@ -5,6 +5,6 @@ builders:
     build_extensions:
       $lib$:
         - logger_padding.g.dart
-    auto_apply: all_packages
+    auto_apply: dependents
     build_to: source
     applies_builders: []

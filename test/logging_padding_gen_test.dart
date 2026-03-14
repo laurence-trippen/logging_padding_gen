@@ -1,16 +1,20 @@
-import 'package:logging_padding_gen/logging_padding_gen.dart';
+import 'package:build/build.dart';
+import 'package:logging_padding_gen/builder.dart';
 import 'package:test/test.dart';
 
 void main() {
-  group('A group of tests', () {
-    final awesome = Awesome();
-
-    setUp(() {
-      // Additional setup goes here.
+  group('LoggerPaddingBuilder', () {
+    test('builder factory creates instance', () {
+      final builder = loggerPaddingBuilder(BuilderOptions.empty);
+      expect(builder, isNotNull);
+      expect(builder, isA<LoggerPaddingBuilder>());
     });
 
-    test('First Test', () {
-      expect(awesome.isAwesome, isTrue);
+    test('builder has correct extensions', () {
+      final builder = LoggerPaddingBuilder();
+      expect(builder.buildExtensions, {
+        r'$lib$': ['logger_padding.g.dart']
+      });
     });
   });
 }

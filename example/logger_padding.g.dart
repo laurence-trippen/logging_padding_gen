@@ -3,6 +3,6 @@
 // ignore_for_file: constant_identifier_names
 
 /// The recommended padding width for logger names.
-/// Calculated from the longest logger name: "AnotherVeryLongServiceName" (26 chars)
-/// Formula: length + 2 (brackets) + 1 (buffer) = 29
-const int loggerPadding = 29;
+/// Calculated from the longest logger name: "AuthService" (11 chars)
+/// Formula: length + 2 (brackets) + 1 (buffer) = 14
+const int loggerPadding = 14;
